@@ -6,20 +6,20 @@ Incrementally build a TypeScript/Node.js CLI tool that parses XLIFF 1.2 and 2.0/
 
 ## Tasks
 
-- [ ] 1. Project setup and core data models
-  - [ ] 1.1 Initialize project structure with TypeScript, vitest, fast-check, fast-xml-parser, and commander
+- [x] 1. Project setup and core data models
+  - [x] 1.1 Initialize project structure with TypeScript, vitest, fast-check, fast-xml-parser, and commander
     - Create `package.json` with dependencies: `fast-xml-parser`, `commander`, and devDependencies: `vitest`, `fast-check`, `typescript`, `@types/node`
     - Create `tsconfig.json` with strict mode, ES2022 target, Node module resolution
     - Create `vitest.config.ts`
     - Create directory structure: `src/`, `tests/`, `tests/generators/`
     - _Requirements: 4.1–4.7_
 
-  - [ ] 1.2 Define core data model interfaces and types
+  - [x] 1.2 Define core data model interfaces and types
     - Create `src/types.ts` with all interfaces: `XliffDocument`, `TranslationUnit`, `SegmentContent`, `InlineElement`, `XliffVersion`, `AppError`, `CliArgs`, `TranslationRequest`, `TranslationResult`, `TranslationEngineConfig`, `DeduplicationResult`, `UniqueSegment`, `TranslationStartInfo`, `TranslationSummary`, `ContextResult`, `PromptTemplate`
     - _Requirements: 1.1, 1.2, 2.1, 3.1, 8.1_
 
-- [ ] 2. XLIFF Parser
-  - [ ] 2.1 Implement XLIFF version detection and parser
+- [x] 2. XLIFF Parser
+  - [x] 2.1 Implement XLIFF version detection and parser
     - Create `src/parser.ts` with `detectVersion()` and `parseXliff()` functions
     - Use `fast-xml-parser` to parse XML, detect XLIFF 1.2 vs 2.0/2.1 by namespace
     - Extract translation units into `TranslationUnit[]` with source content, inline elements, attributes, and tree paths
@@ -40,7 +40,7 @@ Incrementally build a TypeScript/Node.js CLI tool that parses XLIFF 1.2 and 2.0/
     - **Validates: Requirements 1.4**
 
 - [ ] 3. XLIFF Pretty Printer and round-trip
-  - [ ] 3.1 Implement XLIFF Pretty Printer
+  - [x] 3.1 Implement XLIFF Pretty Printer
     - Create `src/printer.ts` with `printXliff()` function
     - Serialize `XliffDocument` back to valid XLIFF XML using `fast-xml-parser` builder
     - Preserve XML declaration, namespaces, attributes, comments, and processing instructions
@@ -61,11 +61,11 @@ Incrementally build a TypeScript/Node.js CLI tool that parses XLIFF 1.2 and 2.0/
     - **Property 17: Non-Translatable Content Preservation**
     - **Validates: Requirements 3.2**
 
-- [ ] 4. Checkpoint - Ensure parser and printer tests pass
+- [x] 4. Checkpoint - Ensure parser and printer tests pass
   - Ensure all tests pass, ask the user if questions arise.
 
 - [ ] 5. Deduplicator
-  - [ ] 5.1 Implement segment deduplication
+  - [x] 5.1 Implement segment deduplication
     - Create `src/deduplicator.ts` with `deduplicateUnits()` and `computeInlineFingerprint()` functions
     - Group translation units by identical `plainText` + inline element fingerprint
     - Return `DeduplicationResult` with unique segments and unit index mappings
@@ -81,7 +81,7 @@ Incrementally build a TypeScript/Node.js CLI tool that parses XLIFF 1.2 and 2.0/
     - **Validates: Requirements 8.5**
 
 - [ ] 6. Translation Engine
-  - [ ] 6.1 Implement prompt construction
+  - [x] 6.1 Implement prompt construction
     - Create `src/prompt.ts` with `buildPrompt()` function
     - Include source language, target language, source text in user prompt
     - Include inline element preservation instructions when inline elements are present
@@ -92,7 +92,7 @@ Incrementally build a TypeScript/Node.js CLI tool that parses XLIFF 1.2 and 2.0/
     - **Property 5: Prompt Construction Completeness**
     - **Validates: Requirements 2.2, 6.1, 7.2**
 
-  - [ ] 6.3 Implement translation engine with LLM communication and retry logic
+  - [x] 6.3 Implement translation engine with LLM communication and retry logic
     - Create `src/engine.ts` with `createTranslationEngine()` factory
     - Use native `fetch` to POST to LM Studio `/v1/chat/completions` endpoint
     - Extract translated text from LLM response, stripping preamble
@@ -109,16 +109,16 @@ Incrementally build a TypeScript/Node.js CLI tool that parses XLIFF 1.2 and 2.0/
     - **Property 12: Inline Element Missing Warning**
     - **Validates: Requirements 6.2**
 
-- [ ] 7. Checkpoint - Ensure deduplicator and engine tests pass
+- [x] 7. Checkpoint - Ensure deduplicator and engine tests pass
   - Ensure all tests pass, ask the user if questions arise.
 
 - [ ] 8. Context File Reader and Progress Reporter
-  - [ ] 8.1 Implement context file reader
+  - [x] 8.1 Implement context file reader
     - Create `src/context.ts` with `readContextFile()` function
     - Read file content, detect empty files, return `ContextResult`
     - _Requirements: 7.1, 7.4, 7.5_
 
-  - [ ] 8.2 Implement progress reporter
+  - [x] 8.2 Implement progress reporter
     - Create `src/progress.ts` with `createProgressReporter()` factory
     - Emit `onStart`, `onSegmentComplete`, `onComplete`, `onWarning` to stderr
     - Display XLIFF version, source/target language, unit counts, context file path on start
@@ -139,7 +139,7 @@ Incrementally build a TypeScript/Node.js CLI tool that parses XLIFF 1.2 and 2.0/
     - **Validates: Requirements 8.3**
 
 - [ ] 9. CLI Module and Pipeline Wiring
-  - [ ] 9.1 Implement CLI argument parsing and validation
+  - [x] 9.1 Implement CLI argument parsing and validation
     - Create `src/cli.ts` with `parseArgs()`, `resolveOutputPath()`, and `run()` functions
     - Use `commander` to define `--input`, `--target-language`, `--output`, `--endpoint`, `--model`, `--context` arguments
     - Validate file existence for input and context files
@@ -151,7 +151,7 @@ Incrementally build a TypeScript/Node.js CLI tool that parses XLIFF 1.2 and 2.0/
     - **Property 9: Default Output Path Derivation**
     - **Validates: Requirements 4.3**
 
-  - [ ] 9.3 Wire full pipeline in `run()` function
+  - [x] 9.3 Wire full pipeline in `run()` function
     - Orchestrate: parse → deduplicate → translate (loop unique segments) → apply results to all units in each group → print → write output
     - Integrate progress reporter throughout pipeline
     - Handle translation failures gracefully: leave target empty, log warning, continue
@@ -167,13 +167,13 @@ Incrementally build a TypeScript/Node.js CLI tool that parses XLIFF 1.2 and 2.0/
     - **Validates: Requirements 8.2**
 
 - [ ] 10. Entry point and build
-  - [ ] 10.1 Create entry point and build configuration
+  - [x] 10.1 Create entry point and build configuration
     - Create `src/index.ts` as the main entry point that invokes `run()` from `cli.ts`
     - Add `bin` field to `package.json` pointing to compiled entry point
     - Add `build` and `start` scripts to `package.json`
     - _Requirements: 4.1–4.7_
 
-- [ ] 11. Final checkpoint - Ensure all tests pass
+- [x] 11. Final checkpoint - Ensure all tests pass
   - Ensure all tests pass, ask the user if questions arise.
 
 ## Notes
